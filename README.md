@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="emnlp_figure_cropped-1.png" alt="CTA pipeline" width="100%">
+  <img src="anchor.png" alt="CTA pipeline" width="100%">
 </p>
 
 # Concept-Targeted Attribution (CTA)
