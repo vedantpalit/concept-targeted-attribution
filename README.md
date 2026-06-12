@@ -21,14 +21,13 @@ Using Cross-Layer Transcoders on Gemma-2-2B and Llama-3.2-1B, this codebase:
 ## Repository Structure
 
 ```
-circuit-tracer/    Vendored circuit-tracer library (CLTs, attribution graphs, replacement models)
+circuit-tracer/    Circuit-tracer library (CLTs, attribution graphs, replacement models)
 cta/               Core CTA pipeline: probe training, probe-targeted attribution, layer trace, causal ablation
 cta_modified/      CTA variant using circuit-tracer's pretrained CLTs (e.g. Gemma-2-2B) directly
 experiments/       Scripts for all paper experiments (dissociation, predictability, stability, etc.)
 final_plots/       Plotting scripts for main-paper figures
 final_plots_emnlp/ Plotting scripts for the EMNLP submission figures
 paradetox/         ParaDetox dataset preprocessing utilities
-download_pile_subset.py  Helper to download a Pile subset for background data
 ```
 
 ## Setup
