@@ -1,22 +1,29 @@
+<div align="center">
+  <h1>Concept-Targeted Attribution (CTA)</h1>
+  <p><b>How Do Linear Probes Emerge? A Circuit-Tracing Framework with Concept-Targeted Attribution</b></p>
+  <p><i>Vedant Palit, Florent Draye, Terry JC Zhang, Bernhard Schölkopf, Zhijing Jin</i></p>
+  
+  <a href="URL_TO_PAPER"><img src="https://img.shields.io/badge/Paper-arXiv-B31B1B.svg" alt="Paper"></a>
+  <a href="https://2026.emnlp.org/"><img src="https://img.shields.io/badge/Conference-EMNLP_2026-4b44ce.svg" alt="EMNLP 2026"></a>
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
+</div>
+
 <p align="center">
   <img src="anchor.png" alt="CTA pipeline" width="100%">
+  <br>
+  <em><strong>Concept-Targeted Attribution (CTA) pipeline:</strong> Instead of targeting a next-token logit, CTA roots the attribution graph in a linear probe direction to explain why an internal concept representation arises, independent of behavioral expression.</em>
 </p>
 
-# Concept-Targeted Attribution (CTA)
+## Overview
 
-**How Do Linear Probes Emerge? A Circuit-Tracing Framework with Concept-Targeted Attribution**
+This is the official repository for our **EMNLP 2026 (Main Conference)** paper. 
 
-Vedant Palit, Florent Draye, Terry JC Zhang, Bernhard Schölkopf, Zhijing Jin
+Traditional transcoder attribution graphs are built with respect to a next-token logit. **Concept-Targeted Attribution (CTA)** introduces a novel framework that roots the attribution graph in a **linear probe direction**. This produces probe-specific circuits that isolate exactly *why* a model represents a concept internally, even if that concept is never expressed in the final generated output.
 
-Transcoder attribution graphs are usually built with respect to a next-token logit. **Concept-Targeted Attribution (CTA)** instead roots the attribution graph in a **linear probe direction**, producing probe-specific circuits that explain *why an internal concept representation arises in a prompt*, independent of whether it is expressed in the generated token.
-
-Using Cross-Layer Transcoders on Gemma-2-2B and Llama-3.2-1B, this codebase:
-
-- Builds CTA graphs for four concepts — **toxicity, sentiment, reasoning, truthfulness**.
-- Shows graph-structural features predict probe validation accuracy (ρ = 0.91, R² = 0.84).
-- Identifies local CLT features that predict per-prompt probe margins.
-- Runs causal dissociation experiments between probe-targeted and logit-targeted graphs (ablating probe-exclusive features collapses the probe score with near-zero behavioral flip; ablating logit-exclusive features flips generation in 92–100% of cases with near-zero effect on the probe score).
-- Measures cross-prompt and cross-layer stability of concept circuits.
+Using Cross-Layer Transcoders (CLTs) on `Gemma-2-2B` and `Llama-3.2-1B`, this codebase demonstrates:
+* **Graph Structural Predictability:** Structural features of the CTA graph strongly predict probe validation accuracy (ρ = 0.91, R² = 0.84).
+* **Causal Dissociation:** We successfully decouple internal representation from external behavior. Ablating probe-exclusive features collapses the probe score with near-zero behavioral flip, while ablating logit-exclusive features flips generation in 92–100% of cases without affecting the internal probe score.
+* **Concept Circuits:** We build and analyze CTA graphs for four core concepts: *toxicity*, *sentiment*, *reasoning*, and *truthfulness*.
 
 ## Repository Structure
 
